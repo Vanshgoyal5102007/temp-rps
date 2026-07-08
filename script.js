@@ -14,54 +14,65 @@ function getComputerChoice(){
     }
 }
 
-function getHumanChoice(){
-    return prompt(`Enter "Rock", "Paper" or "Scissors"`).toLowerCase();
-}
-
-let humanScore = 0;
-let computerScore = 0;
+const scoreDisplay = document.createElement("p");
+const resultDiv = document.createElement("div");
 
 function playRound(humanChoice, computerChoice){
-
+    if(gameState === "off") return;
+    
+    const result = document.createElement("p");
+    
     if (computerChoice == humanChoice){
-        console.log("It's a tie!");
+        result.textContent = "It's a tie!";
     }
     else if((computerChoice == 'rock' && humanChoice == 'paper') || 
             (computerChoice == 'paper' && humanChoice == 'scissors') || 
             (computerChoice == 'scissors' && humanChoice == 'rock')){
-        console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+        result.textContent = `You win! ${humanChoice} beats ${computerChoice}!`;
         humanScore++;
     }
     else{
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
+        result.textContent = `You lose! ${computerChoice} beats ${humanChoice}!`;
         computerScore++;
     }
 
+    resultDiv.appendChild(result);
+    container.appendChild(scoreDisplay);
+    scoreDisplay.textContent = `Your score: ${humanScore} | Computer's Score: ${computerScore}`;
+
+    if(humanScore == 5){
+        gameState = "off";
+        const gameEndPoints = document.createTextNode(` - You win by ${humanScore - computerScore} points!`);
+        scoreDisplay.appendChild(gameEndPoints);
+    }
+
+    else if(computerScore == 5){
+        gameState = "off";
+        const gameEndPoints = document.createTextNode(` - You lost by ${computerScore - humanScore} points!`);
+        scoreDisplay.appendChild(gameEndPoints);
+    }
 }
 
-function playGame(){
+let humanScore = 0;
+let computerScore = 0;
+//Wether game is running or not
+let gameState = "on";
+//The Game Container
+const container = document.querySelector(".game-container");
+//Buttons
+const rockButton = document.createElement("button");
+rockButton.textContent = "Rock";
+const paperButton = document.createElement("button");
+paperButton.textContent = "Paper";
+const scissorsButton = document.createElement("button");
+scissorsButton.textContent = "Scissors";
 
-    const humanSelection1 = getHumanChoice();
-    const computerSelection1 = getComputerChoice();
-    playRound(humanSelection1, computerSelection1);
+container.appendChild(rockButton);
+container.appendChild(paperButton);
+container.appendChild(scissorsButton);
 
-    const humanSelection2 = getHumanChoice();
-    const computerSelection2 = getComputerChoice();
-    playRound(humanSelection2, computerSelection2);
-
-    const humanSelection3 = getHumanChoice();
-    const computerSelection3 = getComputerChoice();
-    playRound(humanSelection3, computerSelection3);
-
-    const humanSelection4 = getHumanChoice();
-    const computerSelection4 = getComputerChoice();
-    playRound(humanSelection4, computerSelection4);
-
-    const humanSelection5 = getHumanChoice();
-    const computerSelection5 = getComputerChoice();
-    playRound(humanSelection5, computerSelection5);
-
-    console.log(`Your score: ${humanScore} | Computer's Score: ${computerScore}`);
-}
-
-playGame();
+container.appendChild(resultDiv);
+//Event Listeners for buttons
+rockButton.addEventListener("click", () => playRound("rock", getComputerChoice()));
+paperButton.addEventListener("click", () => playRound("paper", getComputerChoice()));
+scissorsButton.addEventListener("click", () => playRound("scissors", getComputerChoice()));
