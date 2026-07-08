@@ -15,6 +15,7 @@ function getComputerChoice(){
 }
 
 const scoreDisplay = document.createElement("p");
+scoreDisplay.classList.add("score-display");
 const resultDiv = document.createElement("div");
 
 function playRound(humanChoice, computerChoice){
@@ -37,19 +38,23 @@ function playRound(humanChoice, computerChoice){
     }
 
     resultDiv.appendChild(result);
-    container.appendChild(scoreDisplay);
+    gameContainer.appendChild(scoreDisplay);
     scoreDisplay.textContent = `Your score: ${humanScore} | Computer's Score: ${computerScore}`;
 
     if(humanScore == 5){
         gameState = "off";
         const gameEndPoints = document.createTextNode(` - You win by ${humanScore - computerScore} points!`);
         scoreDisplay.appendChild(gameEndPoints);
+        scoreDisplay.style.backgroundColor = "rgb(51, 247, 168)";
+        scoreDisplay.style.border = "none";
     }
-
+    
     else if(computerScore == 5){
         gameState = "off";
         const gameEndPoints = document.createTextNode(` - You lost by ${computerScore - humanScore} points!`);
         scoreDisplay.appendChild(gameEndPoints);
+        scoreDisplay.style.backgroundColor = "rgb(255, 108, 89)";
+        scoreDisplay.style.border = "none";
     }
 }
 
@@ -58,20 +63,27 @@ let computerScore = 0;
 //Wether game is running or not
 let gameState = "on";
 //The Game Container
-const container = document.querySelector(".game-container");
+const gameContainer = document.querySelector(".game-container");
+const buttonContainer = document.querySelector(".button-container");
 //Buttons
-const rockButton = document.createElement("button");
-rockButton.textContent = "Rock";
-const paperButton = document.createElement("button");
-paperButton.textContent = "Paper";
-const scissorsButton = document.createElement("button");
-scissorsButton.textContent = "Scissors";
 
-container.appendChild(rockButton);
-container.appendChild(paperButton);
-container.appendChild(scissorsButton);
+function createButton(txtContent, bgColor){
+    const button = document.createElement("button");
+    button.classList.add("button");
+    button.textContent = txtContent;
+    button.style.backgroundColor = bgColor;
+    return button;
+}
 
-container.appendChild(resultDiv);
+const rockButton = createButton("Rock", "grey");
+const paperButton = createButton("Paper", "white");
+const scissorsButton = createButton("Scissors", "orange");
+
+buttonContainer.appendChild(rockButton);
+buttonContainer.appendChild(paperButton);
+buttonContainer.appendChild(scissorsButton);
+
+gameContainer.appendChild(resultDiv);
 //Event Listeners for buttons
 rockButton.addEventListener("click", () => playRound("rock", getComputerChoice()));
 paperButton.addEventListener("click", () => playRound("paper", getComputerChoice()));
